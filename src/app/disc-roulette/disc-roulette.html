@@ -4,3 +4,34 @@
 <p>{{ spinMessage() }}</p>
 
 <button (click)="spin()">Spin</button>
+
+<h2>Filtered Disc Catalog</h2>
+
+<label>Minimum Speed: {{ minSpeed() }}</label>
+
+<input 
+    type="range" 
+    min="1" 
+    max="14" 
+    [value]="minSpeed()" 
+    (input)="minSpeed.set(+$any($event.target.value))" 
+    />
+
+<label>Maximum Speed: {{ maxSpeed() }}</label>
+
+<input 
+    type="range" 
+    min="1" 
+    max="14" 
+    [value]="maxSpeed()" 
+    (input)="maxSpeed.set(+$any($event.target.value))" 
+    />
+
+    <button (click)="resetFilters()">Reset Filters</button>
+
+@for (disc of filteredDiscs(); track disc.id) {
+  <div>
+    <h3>{{ disc.manufacturer }} {{ disc.model }}</h3>
+    <p>Speed: {{ disc.speed }}</p>
+  </div>
+}

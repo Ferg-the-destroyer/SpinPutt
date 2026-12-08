@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable,signal } from '@angular/core';
 import { Disc } from '../models/disc';
 import { discs } from '../data/discs';
 
@@ -7,8 +7,8 @@ import { discs } from '../data/discs';
 })
 export class DiscService {
 
-  getDiscs(): Disc[] {
-    return discs;
-  }
+ private _discs = signal<Disc[]>(discs);
+
+ discs = this._discs.asReadonly();
 
 }
