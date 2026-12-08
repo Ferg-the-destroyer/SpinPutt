@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
-import { computed,signal } from '@angular/core';
+import { Component,computed,signal,inject } from '@angular/core';
+import { DiscService } from '../services/disc.service';
+
+
 
 
 @Component({
@@ -9,6 +11,11 @@ import { computed,signal } from '@angular/core';
   styleUrl: './disc-roulette.css',
 })
 export class DiscRoulette {
+
+  private discService = inject(DiscService);
+
+  discs = this.discService.getDiscs();
+  
   spinCount = signal(0);
 
   spinMessage = computed(() => {
